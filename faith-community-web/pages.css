@@ -1,0 +1,342 @@
+/*
+ * FaithWalk: Events and Teachings pages.
+ * Layout follows a modern event landing page (bold hero, schedule timeline, card grid).
+ * Colors and fonts follow the FaithWalk theme: dark palm-leaf
+ * backround, white serif headings, and the green accent from the Login button.
+ */
+
+:root {
+    --white: #ffffff;
+    --muted: #c8d5cd;
+    --accent: #1fbf8f;
+    --panel: rgba(6, 18, 13, 0.8);
+    --line: rgba(255, 255, 255, 0.18);
+    --serif: "Times New Roman", Times, Georgia, serif;
+    --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--sans);
+    color: var(--white);
+    background-color: #07100c;
+    /* Change this to the same pal-leaf image your Home page uses */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.Events {
+    background-image: url("images/events-page-background.png");
+    backdrop-filter: blur(0px);
+}
+
+.login {
+    background-image: url("images/login-page-background.jpg");
+    backdrop-filter: blur(0px);
+}
+
+.teachings {
+    background-image: url("images/home-page-background-2.jpg");
+    backdrop-filter: blur(0px);
+}
+
+.About {
+    background-image: url(images/about-page-background.webp);
+}
+
+/* Dark layer ovr the photo to text stays readable */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+    backdrop-filter: blur(1.10px);
+}
+
+
+/* .hero {
+    background-image: url("images/monstera-leaves-white-background.png");
+}*/
+
+a {
+    color: inherit;
+}
+
+/* ----- Navigaton ----- */
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 8%;
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    line-height: 1.1;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 6000;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent);
+}
+
+/* ----- Buttons ----- */
+
+.pill-button,
+.outline-button {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--white);
+    border-radius: 999px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+
+.pill-button {
+    background: var(--white);
+    color: #111;
+}
+
+.pill-button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+}
+
+.outline-button {
+    margin-top: -4.7px;
+    background: transparent;
+    color: var(--white);
+}
+
+.outline-button:hover {
+    background: var(--white);
+    color: #111;
+}
+
+/* ----- Hero (big title block at the top of each page) ----- */
+
+.hero {
+    padding: 4rem 8% 3rem;
+}
+
+.hero h1 {
+    margin: 0.5rem 0 1rem;
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hero-text {
+    max-width: 36rem;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.18rem;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* ----- Sections ----- */
+
+.section-split {
+    display: grid;
+    grid-template-columns: minmax(220p, 1fr) 2fr;
+    gap: 4rem;
+    align-items: start;
+    padding: 2rem 8% 4rem;
+}
+
+.section {
+    padding: 2rem 8% 4rem;
+}
+
+.section-heading {
+    margin-bottom: 2.5rem;
+}
+
+.section-heading h2 {
+    margin: 0.5rem 0 1rem;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+}
+
+.lead {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* ----- Events schedule (timelinen grouped by day) ----- */
+
+.events-list {
+    min-height: 4rem;
+    color: var(--muted);
+}
+
+.day-group {
+    margin-bottom: 2.5rem;
+}
+
+.day-label {
+    margin: 0 0 0.5rem;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.event-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 1.25rem 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.event-time {
+    padding-top: 0.3rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.event-info h3 {
+    margin: 0 0 0.35rem;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+}
+
+/* ----- Teachings cards ----- */
+
+.teaching-grid {
+    display: flex;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    color: var(--muted);
+}
+
+.teaching-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 230px;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--panel);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.teaching-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.teaching-scripture {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.teaching-card h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--white);
+}
+
+/* ----- Small sceens ----- */
+
+@media (max-width: 760px) {
+    .site-header {
+        padding: 1.5rem 5%;
+    }
+
+    .site-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1.1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    .hero,
+    .section,
+    .section-split {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .section-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .event-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}

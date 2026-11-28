@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Teachings | FaithWalk.com</title>
+        <link rel="stylesheet" href="pages.css">
+        <link rel="stylesheet" href="extras.css">
+    </head>
+    <body class="teachings">
+        
+        <header class="site-header">
+            <a class="logo" href="FaithWalk.html">Faith &dagger; Walk</a>
+
+            <div class="site-nav">
+                <ul class="nav-links">
+                    <li><a href="FaithWalk.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="Teachings.html">Teachings</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a class="outline-button" href="Login.html">Login</a></li>
+                </ul>
+                <!-- Change this link if your login from opens in a different way -->
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <p class="eyebrow">Teachings</p>
+                <h1>Grow in Faith</h1>
+                <p class="hero-text">
+                    Scripture based teaching to help you walk with Christ daily through faith, truth and grace.
+                </p>
+                <div class="hero-actions">
+                    <a class="pill-button" href="#teachings">Start reading</a>
+                    <a class="outline-button" href="Events.html">See events</a>
+                </div>
+            </section>
+
+            <!-- Slideshow photos: images/teachings-1.jpg, teaching-2.jpg, teachings-3.jpg -->
+            <section class="slideshow" id="slideshow">
+                <div class="slide active" style="background-image: url(images/WalkingByFaith.png);">
+                    <div class="slide-caption">
+                        <p class="eyebrow">Faith</p>
+                        <h2>Walking by Faith</h2>
+                        <p>Trusting God one step at a time, even when the path is not clear.</p>
+                    </div>
+                </div>
+                
+                
+                <div class="slide active" style="background-image: url(images/GraceEveryDay.jpg);">
+                    <div class="slide-caption">
+                        <p class="eyebrow">Grace</p>
+                        <h2>Grace Every Day</h2>
+                        <p>Receiving God's grace, and sharing it with the people around us.</p>
+                    </div>
+                </div>
+
+                <div class="slide active" style="background-image: url(images/TruthInTheword.avif);">
+                    <div class="slide-caption">
+                        <p class="eyebrow">Scripture</p>
+                        <h2>Truth in the Word</h2>
+                        <p>Studying the Bible together to know God better and live out what we learn.</p>
+                    </div>
+                </div>
+
+                <button type="button" class="slide-btn prev" aria-label="Previous slide">&#10094;</button>
+                <button type="button" class="slide-btn next" aria-label="Next slide">&#10095;</button>
+                <div class="slide-dots"></div>
+            </section>
+
+            <section class="section-split" id="teachings">
+                <div class="section-heading">
+                    <p class="eyebrow">Latest teachings</p>
+                    <h2>Walk With Christ</h2>
+                    <p class="lead">Every gathering in one place, grouped by day.</p>
+                </div>
+
+                <!-- api.js fills this with teachings from the backend -->
+                <div id="teaching-list" class="teaching-grid">Loading teachings...</div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Gallery</p>
+                    <h2>Learning Together</h2>
+                </div>
+
+                <div class="gallery">
+                    <figure class="gallery-tile" style="background-image: url(images/teachings-1.jpg);">
+                        <figcaption>Bible study</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/teachings-2.png);">
+                        <figcaption>Small group</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/teachings-3.png);">
+                        <figcaption>Discussion</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/events-4.png);">
+                        <figcaption>Reading together</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/teachings-5.jpg);">
+                        <figcaption>Journaling</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/teachings-6.jpg);">
+                        <figcaption>Prayer time</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/site.js"></script>
+    </body>
+</html>

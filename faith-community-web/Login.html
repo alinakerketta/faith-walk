@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | FaithWalk.com</title>
+  <link rel="stylesheet" href="FW.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body class="login">
+
+  <header class="site-header">
+    <a class="logo" href="FaithWalk.html">Faith &dagger; Walk</a>
+
+    <div class="site-nav">
+      <ul class="nav-links">
+        <li><a href="FaithWalk.html">Home</a></li>
+        <li><a href="Events.html">Events</a></li>
+        <li><a href="Teachings.html">Teachings</a></li>
+        <li><a href="About.html">About</a></li>
+      <a class="outline-button" href="Login.html">Login</a>
+        
+      </ul>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <div class="login-box">
+      <h1>Login</h1>
+
+      <input type="text" id="username" placeholder="Username" autocomplete="username">
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+
+      <button type="button" id="loginBtn">Login</button>
+
+      <p class="or-divider">OR</p>
+
+      <button type="button" id="signupBtn">Sign Up</button>
+    </div>
+  </main>
+
+  <!-- api.js reads the username and password, calls the backend, and saves the login token -->
+  <script src="js/api.js"></script>
+</body>
+</html>

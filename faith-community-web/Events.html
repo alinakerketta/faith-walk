@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Events | FaithWalk.com</title>
+        <link rel="stylesheet" href="pages.css">
+        <link rel="stylesheet" href="extras.css">
+    </head>
+    <body class="Events">
+
+        <header class="site-header">
+            <a class="logo" href="FaithWalk.html">Faith &dagger; Walk</a>
+
+            <div class="site-nav">
+                <ul class="nav-links">
+                    <li><a href="FaithWalk.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="Teachings.html">Teachings</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a class="outline-button" href="Login.html">Login</a></li>
+                </ul>
+                <!-- Change this link if your login from opens in a different way -->
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <p class="eyebrow">Upcoming events</p>
+                <h1>Gather With Us</h1>
+                <p class="hero-text">
+                    Worship, prayer and fellowship with the FaithWalk community. Find what is coming up and join us.
+                </p>
+                <div class="hero-actions">
+                    <a class="pill-button" href="#schedule">See the schedule</a>
+                    <a class="outline-button" href="Teachings.html">Browse teachings</a>
+                </div>
+            </section>
+
+            <!-- Slideshow photos: images/events-1.jpg, events-2.jpg, events-3.jpg -->
+             <section class="slideshow" id="slideshow">
+                <div class="slide active" style="background-image: url(images/photo-Sundaywor.avif);">
+                    <div class="slide-caption">
+                        <p class="eyebrow">Every Sunday</p>
+                        <h2>Sunday Worship</h2>
+                        <p>Praise, prayer and the Word together as one family.</p>
+                    </div>
+                </div>
+
+                <div class="slide" style="background-image: url(images/PrayerNights.jpg);">
+                    <div class="slide-caption">
+                        <p class="eyebrow">Midweek</p>
+                        <h2>Prayer Nights</h2>
+                        <p>An evening set aside to pray for our church, our city and each other.</p>
+                    </div>
+                </div>
+
+                <div class="slide" style="background-image: url(images/FellowshipMeals.png);">
+                    <div class="slide-caption">
+                        <p class="eyebrow">Together</p>
+                        <h2>Fellowship Meals</h2>
+                        <p>Good food, honest conversation and room for everyone at the table.</p>
+                    </div>
+                </div>
+
+                <button type="button" class="slide-btn prev" aria-label="Previous slide">&#10094;</button>
+                <button type="button" class="slide-btn next" aria-label="Next slide">&#10095;</button>
+                <div class="slide-dots"></div>
+             </section>
+
+            <section class="section-split" id="schedule">
+                <div class="section-heading">
+                    <p class="eyebrow">Schedule</p>
+                    <h2>Events and Agenda</h2>
+                    <p class="lead">Every gathering in one place, grouped by day.</p>
+                </div>
+
+                <!-- api.js fills this with upcoming events from the backend -->
+                <div id="events-list" class="events-list">Loading events...</div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Gallery</p>
+                    <h2>Moments Together</h2>
+                </div>
+
+                <div class="gallery">
+                    <figure class="gallery-tile" style="background-image: url(images/events-1.png);">
+                        <figcaption>Worship</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/events-2.png);">
+                        <figcaption>Community</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/events-3.png);">
+                        <figcaption>Prayer</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/events-4.png);">
+                        <figcaption>Fellowship</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/events-5.png);">
+                        <figcaption>Outreach</figcaption>
+                    </figure>
+                    <figure class="gallery-tile" style="background-image: url(images/events-6.png);">
+                        <figcaption>Family</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/site.js"></script>
+    </body>
+</html>

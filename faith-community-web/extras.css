@@ -1,0 +1,186 @@
+/*
+ * Extra styles for the Events, Teachings, and About pages.
+ * Used together with pages.css.
+ */
+
+.center {
+  text-align: center;
+}
+
+/* ----- Presentation slideshow ----- */
+
+.slideshow {
+  position: relative;
+  height: 440px;
+  margin: 0 8% 3rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background-color: #0d1f18;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background-color: #0d1f18;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85));
+}
+
+.slide-caption {
+  position: relative;
+  max-width: 36rem;
+  padding: 2.5rem;
+}
+
+.slide-caption .eyebrow {
+  color: var(--accent);
+}
+
+.slide-caption h2 {
+  margin: 0.5rem 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.slide-caption p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  transform: translateY(-50%);
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.slide-btn:hover {
+  background: var(--white);
+  color: #111;
+}
+
+.slide-btn.prev {
+  left: 1.25rem;
+}
+
+.slide-btn.next {
+  right: 1.25rem;
+}
+
+.slide-dots {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ----- Photo gallery ----- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-tile {
+  position: relative;
+  height: 220px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background-color: #0d1f18;
+  background-size: cover;
+  background-position: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.gallery-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.gallery-tile figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+/* ----- About page ----- */
+
+.about-text p {
+  margin: 0 0 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ----- Small screens ----- */
+
+@media (max-width: 760px) {
+  .slideshow {
+    height: 360px;
+    margin: 0 5% 2rem;
+  }
+
+  .slide-caption {
+    padding: 1.5rem;
+  }
+
+  .slide-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gallery-tile {
+    height: 180px;
+  }
+}
